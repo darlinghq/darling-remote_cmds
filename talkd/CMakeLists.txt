@@ -9,6 +9,8 @@ add_darling_executable(ntalkd
 	../wall/ttymsg.c
 )
 
+target_include_directories(ntalkd PRIVATE ../wall)   # ttymsg.h moved with the wall rename
+
 target_compile_definitions(ntalkd PRIVATE
 	__FBSDID=__RCSID
 )

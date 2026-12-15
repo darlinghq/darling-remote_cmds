@@ -5,6 +5,8 @@ add_darling_executable(tftp
 	tftp.c
 )
 
+target_include_directories(tftp PRIVATE ../tftpd)    # tftp-utils.h/tftp-file.h live there
+
 target_compile_definitions(tftp PRIVATE
 	__FBSDID=__RCSID
 )

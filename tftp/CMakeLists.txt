@@ -3,6 +3,11 @@ project(tftp)
 add_darling_executable(tftp
 	main.c
 	tftp.c
+	../tftpd/tftp-file.c
+	../tftpd/tftp-io.c
+	../tftpd/tftp-options.c
+	../tftpd/tftp-transfer.c
+	../tftpd/tftp-utils.c
 )
 
 target_include_directories(tftp PRIVATE ../tftpd)    # tftp-utils.h/tftp-file.h live there

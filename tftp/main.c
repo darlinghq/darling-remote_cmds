@@ -335,6 +335,7 @@ setpeer0(char *host, const char *lport)
 	struct addrinfo hints, *res0, *res;
 	int error;
 	const char *cause = "unknown";
+	static char portbuf[NI_MAXSERV];
 
 	if (connected) {
 		close(peer);
@@ -347,8 +348,14 @@ setpeer0(char *host, const char *lport)
 	hints.ai_socktype = SOCK_DGRAM;
 	hints.ai_protocol = IPPROTO_UDP;
 	hints.ai_flags = AI_CANONNAME;
-	if (!lport)
+	if (lport) {
+		/* lport may point into the command line, which the next command overwrites */
+		strlcpy(portbuf, lport, sizeof(portbuf));
+		port = portbuf;
+	} else {
+		port = NULL;
 		lport = "tftp";
+	}
 	error = getaddrinfo(host, lport, &hints, &res0);
 	if (error) {
 		warnx("%s", gai_strerror(error));
@@ -412,7 +419,6 @@ setpeer(int argc, char *argv[])
 		return;
 	}
 	if (argc == 3) {
-		port = argv[2];
 		setpeer0(argv[1], argv[2]);
 	} else
 		setpeer0(argv[1], NULL);

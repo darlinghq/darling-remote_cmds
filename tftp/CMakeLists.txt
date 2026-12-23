@@ -29,5 +29,5 @@ target_link_libraries(tftp
 	edit
 )
 
-install(TARGETS tftp DESTINATION libexec/darling/usr/libexec)
+install(TARGETS tftp DESTINATION libexec/darling/usr/bin)
 install(FILES tftp.1 DESTINATION libexec/darling/usr/share/man/man1)
